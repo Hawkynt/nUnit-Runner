@@ -19,6 +19,8 @@
 
 > A universal NUnit test runner for .NET Framework 2.0 through .NET 9.0+
 
+![nUnit-Runner](docs/hero.svg)
+
 ## 🧭 Vision
 
 A polyfill library is the one thing you cannot test on a single runtime. Run a `net20` test assembly
