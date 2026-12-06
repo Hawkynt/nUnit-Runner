@@ -27,10 +27,13 @@ classic Framework). Solution `nUnit-Runner.slnx`; tests in
    (the full TFM spread needs Windows) and
    `dotnet test UniversalRunner.Tests -c Release` until green. Update the
    README's framework table when TFMs change.
-2. **Commit** (rules above) and **push**.
+2. **Commit** (rules above), **push** to a working branch and open a pull request to `main`.
 3. **Wait for CI** (Windows = full spread, ubuntu = modern TFMs); on `main`
    a green CI triggers the nightly (prerelease + GFS prune). Fix and loop
    until everything is green.
+   The pull request merges through the **merge train** once its gate run is green — the
+   owner's pull requests automatically, anybody else's after the owner comments `/merge`.
+   Never push to `main`, never merge by hand.
 
 Stable releases are **manual** (`gh workflow run release.yml`) — never cut
 one unless explicitly asked.
