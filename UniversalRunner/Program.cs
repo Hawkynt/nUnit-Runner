@@ -772,6 +772,11 @@ internal class Program {
         return new() { Error = $"Worker process timed out after {timeout.TotalMinutes} minutes" };
       }
 
+      // The timed wait returns as soon as the process exits, possibly before the asynchronous
+      // readers have delivered its last lines - the JSON result among them. Only the untimed wait
+      // also waits for both redirected streams to reach end of file.
+      process.WaitForExit();
+
       var output = outputBuilder.ToString();
       var error = errorBuilder.ToString();
 
